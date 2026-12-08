@@ -1,7 +1,7 @@
 import requests
 import matplotlib.pyplot as plt
 
-API_URL = "https://raw.githubusercontent.com/abhishekvishwanath/Abhishek-V---AccuKnox-Assignments-/main/data/scores.json"
+API_URL = "http://localhost:8000/scores"
 
 
 def fetch_scores():

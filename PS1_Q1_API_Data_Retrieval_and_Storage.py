@@ -1,7 +1,7 @@
 import sqlite3
 import requests
 
-API_URL = "https://raw.githubusercontent.com/abhishekvishwanath/Abhishek-V---AccuKnox-Assignments-/main/data/books.json"
+API_URL = "http://localhost:8000/books"
 
 
 def fetch_books():
