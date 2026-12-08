@@ -1,7 +1,7 @@
 import requests
 import matplotlib.pyplot as plt
 
-API_URL = "https://raw.githubusercontent.com/abhishekvishwanath/Abhishek-V---AccuKnox-Assignments-/main/scores.json"
+API_URL = "https://raw.githubusercontent.com/abhishekvishwanath/Abhishek-V---AccuKnox-Assignments-/main/data/scores.json"
 SAMPLE = [
     {"name": "Asha", "score": 88}, {"name": "Rahul", "score": 72},
     {"name": "Meera", "score": 95}, {"name": "Kiran", "score": 64},
