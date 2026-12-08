@@ -1,0 +1,12 @@
+requests
+pandas
+numpy
+matplotlib
+scikit-learn
+streamlit
+langchain
+langchain-community
+langchain-openai
+langchain-text-splitters
+faiss-cpu
+pypdf
