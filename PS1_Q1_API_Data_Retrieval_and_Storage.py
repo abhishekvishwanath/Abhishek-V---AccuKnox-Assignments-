@@ -2,11 +2,6 @@ import sqlite3
 import requests
 
 API_URL = "https://raw.githubusercontent.com/abhishekvishwanath/Abhishek-V---AccuKnox-Assignments-/main/data/books.json"
-SAMPLE = [
-    {"title": "Deep Learning", "author": "Ian Goodfellow", "year": 2016},
-    {"title": "Pattern Recognition and Machine Learning", "author": "Christopher Bishop", "year": 2006},
-    {"title": "Hands-On Machine Learning", "author": "Aurelien Geron", "year": 2017},
-]
 
 
 def fetch_books():
@@ -15,8 +10,7 @@ def fetch_books():
         r.raise_for_status()
         return r.json()
     except (requests.RequestException, ValueError) as e:
-        print(f"API unavailable ({e}); using sample data")
-        return SAMPLE
+        raise SystemExit(f"Could not fetch books from {API_URL}: {e}")
 
 
 def store_books(books, db="books.db"):

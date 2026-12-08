@@ -2,11 +2,6 @@ import requests
 import matplotlib.pyplot as plt
 
 API_URL = "https://raw.githubusercontent.com/abhishekvishwanath/Abhishek-V---AccuKnox-Assignments-/main/data/scores.json"
-SAMPLE = [
-    {"name": "Asha", "score": 88}, {"name": "Rahul", "score": 72},
-    {"name": "Meera", "score": 95}, {"name": "Kiran", "score": 64},
-    {"name": "Vikram", "score": 81},
-]
 
 
 def fetch_scores():
@@ -14,9 +9,8 @@ def fetch_scores():
         r = requests.get(API_URL, timeout=10)
         r.raise_for_status()
         return r.json()
-    except (requests.RequestException, ValueError):
-        print("API unavailable; using sample data")
-        return SAMPLE
+    except (requests.RequestException, ValueError) as e:
+        raise SystemExit(f"Could not fetch scores from {API_URL}: {e}")
 
 
 def plot_scores(data):
