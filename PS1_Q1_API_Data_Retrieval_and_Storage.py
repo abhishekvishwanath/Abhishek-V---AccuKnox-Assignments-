@@ -1,7 +1,7 @@
 import sqlite3
 import requests
 
-API_URL = "https://openlibrary.org/search.json?q=machine+learning&limit=10"
+API_URL = "https://raw.githubusercontent.com/abhishekvishwanath/Abhishek-V---AccuKnox-Assignments-/main/data/books.json"
 SAMPLE = [
     {"title": "Deep Learning", "author": "Ian Goodfellow", "year": 2016},
     {"title": "Pattern Recognition and Machine Learning", "author": "Christopher Bishop", "year": 2006},
@@ -13,13 +13,8 @@ def fetch_books():
     try:
         r = requests.get(API_URL, timeout=10)
         r.raise_for_status()
-        return [
-            {"title": d.get("title"),
-             "author": ", ".join(d.get("author_name", ["Unknown"])),
-             "year": d.get("first_publish_year")}
-            for d in r.json().get("docs", [])
-        ]
-    except requests.RequestException as e:
+        return r.json()
+    except (requests.RequestException, ValueError) as e:
         print(f"API unavailable ({e}); using sample data")
         return SAMPLE
 
